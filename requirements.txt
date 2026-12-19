@@ -1,0 +1,11 @@
+# SAFI runtime (tested with the versions in README.md)
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+Pillow>=10.0
+PySide6>=6.7
+h5py>=3.10
+openpyxl>=3.1
+# optional
+psutil>=5.9        # free-memory estimate for chunk sizes
+tifffile>=2024.1   # pixcal.py, the stage-micrometer calibration

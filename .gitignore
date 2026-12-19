@@ -1,0 +1,69 @@
+# regenerable analysis results -- rerun the steps instead of versioning 40 MB
+output/
+versions/
+
+# what the tests write while running
+code/tests/*out/
+code/tests/_s_*.json
+code/tests/*.npy
+
+__pycache__/
+*.pyc
+
+# per-user panel state, written on every close and every run
+code/safi_gui_settings.json
+code/safi_recent_projects.json
+code/safi_timing_history.json
+code/safi_step_status.json
+code/_safi_run_config.json
+code/_safi_runs/
+# a run's marker in its output folder, removed when the run ends (D-062)
+.safi_running/
+code/_marker_preview.png
+code/pttio2.json
+# 同上，MATLAB 面板那一份。它写在脚本目录里（APP.root），
+# 所以入库之后每开关一次面板就多一个改动
+matlab/**/iQpalm_gui_settings.mat
+
+# MATLAB 流程的产物目录，跑一次就被覆盖——与 Python 侧的 output/ 同理。
+# 组里带来的那批示例输出仍完整保留在 ../matlab_ref/ 下（未改动的原版）
+matlab/**/data_output/
+
+*.npz
+*.npy
+
+# 子会话的 git worktree，不入版本控制
+code/.claude/worktrees/
+.worktrees/
+
+# ML 实验的 patch 缓存（约 30 MB，可由 patches.py 重建）
+code/ml/patches.npz
+
+# regenerable release/build staging; final archives live in versions/V2.0
+release/
+verification/v2/windows_build/
+verification/v2/release_check/
+verification/v2_3/windows_build/
+verification/v2_3_1/windows_build/
+verification/current_crosscheck/
+verification/real_100_output/
+
+# 构建输出目录：每个都是 ~1.9 GB 的 onedir 产物，按版本逐个列出容易漏
+verification/*/windows_build/
+# distribution zips: the 3.1 portable build is ~125 MB, over GitHub's 100 MB
+# hard limit -- a push carrying one is rejected outright
+verification/*/*.zip
+verification/*/release_check/
+
+# ThunderSTORM v1.3 的 Java 参考源（73 MB，GPL-3.0 第三方代码）。
+# 移植依据记录在 DECISIONS.md D-016，不需要把上游源码带进本仓库。
+.ts_ref/
+
+# 各类工具/助手的本地状态目录
+.agents/
+.memorax-code/
+code/.zcode/
+
+# ThunderSTORM 的 GPL Java 源被误放进 Python 目录；正本在 .ts_ref/FormulaParser/
+code/FormulaParser.java
+.repo_memory/
